@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://anirudhmukundan.com</id>
     <title>Anirudh Mukundan</title>
-    <updated>2026-07-13T17:25:05.890Z</updated>
+    <updated>2026-07-13T22:12:12.891Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://anirudhmukundan.com"/>
     <subtitle>Anirudh's Website</subtitle>
@@ -25,10 +25,10 @@
 <ol>
 <li>
 <p>Find out your OS partitions and mount points.</p>
-<div class="vp-code-group vp-adaptive-theme"><div class="tabs"><input type="radio" name="group-7lzlv" id="tab-dxZpvPa" checked><label data-title="Command" for="tab-dxZpvPa">Command</label></div><div class="blocks">
+<div class="vp-code-group vp-adaptive-theme"><div class="tabs"><input type="radio" name="group-K8dFk" id="tab-aW5im7c" checked><label data-title="Command" for="tab-aW5im7c">Command</label></div><div class="blocks">
 <div class="language-shell vp-adaptive-theme active"><button title="Copy Code" class="copy"></button><span class="lang">shell</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0" v-pre=""><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> lsblk</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -f</span></span></code></pre>
 </div></div></div>
-<div class="vp-code-group vp-adaptive-theme"><div class="tabs"><input type="radio" name="group-jCb4X" id="tab-wcebGGc" checked><label data-title="Output" for="tab-wcebGGc">Output</label></div><div class="blocks">
+<div class="vp-code-group vp-adaptive-theme"><div class="tabs"><input type="radio" name="group-0MXO9" id="tab-NIo49nq" checked><label data-title="Output" for="tab-NIo49nq">Output</label></div><div class="blocks">
 <div class="language-shell vp-adaptive-theme active"><button title="Copy Code" class="copy"></button><span class="lang">shell</span><pre class="shiki shiki-themes github-light github-dark has-focused-lines vp-code" tabindex="0" v-pre=""><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">NAME</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      FSTYPE</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">            FSVER</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> LABEL</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">                       UUID</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">                                 FSAVAIL</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> FSUSE%</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> MOUNTPOINTS</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sda</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">                                                                                                               </span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">└─sda1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    linux_raid_member</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 1.2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">   anirudh-media-rig:RAIDArray</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 8fd231ac-10a0-ef7f-6a35-ea843e5d05e4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">                </span></span>
@@ -56,10 +56,10 @@
 <p>Now your system is mounted.</p>
 <h2 id="log-into-the-installed-system" tabindex="-1">Log into the installed system <a class="header-anchor" href="#log-into-the-installed-system" aria-label="Permalink to &quot;Log into the installed system&quot;">&ZeroWidthSpace;</a></h2>
 <p>Now you should be able to use enter a chroot to log into your installed system using <a href="https://wiki.archlinux.org/title/Chroot#Using_arch-chroot" target="_blank" rel="noreferrer">arch-chroot</a>.</p>
-<div class="vp-code-group vp-adaptive-theme"><div class="tabs"><input type="radio" name="group-nzqkm" id="tab-L5CYGcS" checked><label data-title="Command" for="tab-L5CYGcS">Command</label></div><div class="blocks">
+<div class="vp-code-group vp-adaptive-theme"><div class="tabs"><input type="radio" name="group-rQEA-" id="tab-e1mNP5L" checked><label data-title="Command" for="tab-e1mNP5L">Command</label></div><div class="blocks">
 <div class="language-shell vp-adaptive-theme active"><button title="Copy Code" class="copy"></button><span class="lang">shell</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0" v-pre=""><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> arch-chroot</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /mnt</span></span></code></pre>
 </div></div></div>
-<div class="vp-code-group vp-adaptive-theme"><div class="tabs"><input type="radio" name="group-EVx_T" id="tab-7pjmESO" checked><label data-title="Example verification" for="tab-7pjmESO">Example verification</label></div><div class="blocks">
+<div class="vp-code-group vp-adaptive-theme"><div class="tabs"><input type="radio" name="group-IZ_Wg" id="tab-vfdyJ5a" checked><label data-title="Example verification" for="tab-vfdyJ5a">Example verification</label></div><div class="blocks">
 <div class="language-shell vp-adaptive-theme active"><button title="Copy Code" class="copy"></button><span class="lang">shell</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0" v-pre=""><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[liveuser@eos </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">~</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]$ sudo arch-chroot /mnt</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[root@EndeavorOS /]$ ls /home</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">anirudhm</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"> # Your actual system's user should be present here</span></span></code></pre>
