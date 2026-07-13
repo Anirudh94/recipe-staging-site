@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <id>https://anirudhmukundan.com</id>
+    <title>Anirudh Mukundan</title>
+    <updated>2026-07-13T17:19:35.348Z</updated>
+    <generator>https://github.com/jpmonette/feed</generator>
+    <link rel="alternate" href="https://anirudhmukundan.com"/>
+    <subtitle>Anirudh's Website</subtitle>
+    <icon>https://anirudhmukundan.com/favicon.ico</icon>
+    <rights>Copyright © 2019-present Anirudh Mukundan</rights>
+    <entry>
+        <title type="html"><![CDATA[Arch System Rescue]]></title>
+        <id>https://anirudhmukundan.com/blog/arch-system-rescue.html</id>
+        <link href="https://anirudhmukundan.com/blog/arch-system-rescue.html"/>
+        <updated>2024-12-29T00:00:00.000Z</updated>
+        <content type="html"><![CDATA[<h2 id="create-a-live-usb-using-installer-iso" tabindex="-1">Create a Live USB using installer ISO <a class="header-anchor" href="#create-a-live-usb-using-installer-iso" aria-label="Permalink to &quot;Create a Live USB using installer ISO&quot;">&ZeroWidthSpace;</a></h2>
+<p>I'm using <a href="https://endeavouros.com/" target="_blank" rel="noreferrer">Endeavor OS</a>, which is a lightweight near pure Arch experience.</p>
+<ol>
+<li>Download ISO from the <a href="https://endeavouros.com/" target="_blank" rel="noreferrer">website</a></li>
+<li>Use a tool to create a bootable USB. <a href="https://etcher.balena.io/" target="_blank" rel="noreferrer">Balena Etcher</a> has worked well for me being cross platform and I've verified using it on Mac &amp; Linux.</li>
+</ol>
+<h2 id="boot-into-the-live-usb" tabindex="-1">Boot into the Live USB <a class="header-anchor" href="#boot-into-the-live-usb" aria-label="Permalink to &quot;Boot into the Live USB&quot;">&ZeroWidthSpace;</a></h2>
+<p>Boot the installer ISO, make sure to go to the desktop and not run the installer itself. Set up wifi and open up a terminal.</p>
+<h2 id="mount-system-partitions" tabindex="-1">Mount system partitions <a class="header-anchor" href="#mount-system-partitions" aria-label="Permalink to &quot;Mount system partitions&quot;">&ZeroWidthSpace;</a></h2>
+<ol>
+<li>
+<p>Find out your OS partitions and mount points.</p>
+<div class="vp-code-group vp-adaptive-theme"><div class="tabs"><input type="radio" name="group-mI-5F" id="tab-ksnxFNG" checked><label data-title="Command" for="tab-ksnxFNG">Command</label></div><div class="blocks">
+<div class="language-shell vp-adaptive-theme active"><button title="Copy Code" class="copy"></button><span class="lang">shell</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0" v-pre=""><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> lsblk</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -f</span></span></code></pre>
+</div></div></div>
+<div class="vp-code-group vp-adaptive-theme"><div class="tabs"><input type="radio" name="group-Q0kGI" id="tab-e6SfEt8" checked><label data-title="Output" for="tab-e6SfEt8">Output</label></div><div class="blocks">
+<div class="language-shell vp-adaptive-theme active"><button title="Copy Code" class="copy"></button><span class="lang">shell</span><pre class="shiki shiki-themes github-light github-dark has-focused-lines vp-code" tabindex="0" v-pre=""><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">NAME</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      FSTYPE</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">            FSVER</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> LABEL</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">                       UUID</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">                                 FSAVAIL</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> FSUSE%</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> MOUNTPOINTS</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sda</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">                                                                                                               </span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">└─sda1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    linux_raid_member</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 1.2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">   anirudh-media-rig:RAIDArray</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 8fd231ac-10a0-ef7f-6a35-ea843e5d05e4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">                </span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">└─md127</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ext4</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              1.0</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">   RaidArray</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">                   61f77751-5640-4efe-9636-8f037fe9585a</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  193.8G</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    90%</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /run/media/anirudhm/RaidArray</span></span>
+<span class="line has-focus"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sdb</span></span>
+<span class="line highlighted has-focus"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">├─sdb1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    vfat</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">              FAT32</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">                             61AC-3D1B</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">                             389.7M</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    61%</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /efi</span></span>
+<span class="line highlighted has-focus"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">├─sdb2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    ext4</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              1.0</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">   endeavouros</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">                 1d857b70-35c1-44a4-8a49-47bc14dbfe37</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">   27.8G</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    67%</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /</span></span>
+<span class="line has-focus"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">└─sdb3</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    swap</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">     swap</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">                        34c900d9-bcd8-439b-aaf0-b535accebf81</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">                [SWAP]</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sdc</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">                                                                                                               </span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">└─sdc1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    linux_raid_member</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 1.2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">   anirudh-media-rig:RAIDArray</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 8fd231ac-10a0-ef7f-6a35-ea843e5d05e4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">                </span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">└─md127</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ext4</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              1.0</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">   RaidArray</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">                   61f77751-5640-4efe-9636-8f037fe9585a</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  193.8G</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    90%</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /run/media/anirudhm/RaidArray</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sdd</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">                                                                                                               </span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">└─sdd1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    ext4</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              1.0</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">   A001</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">                        f1df7479-c73e-435d-8d27-38d46995b53c</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  785.3G</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">     9%</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /mnt/usb-Samsung_PSSD_T7_S6XBNS0W601267V-0:0-part1</span></span></code></pre>
+</div></div></div>
+</li>
+<li>
+<p>Mount your main system partition. Above that's <code>sdb2</code> for me.</p>
+<div class="language-shell vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">shell</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0" v-pre=""><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> mount</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /dev/sdb2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /mnt</span></span></code></pre>
+</div></li>
+<li>
+<p>Mount your ESP (<strong>E</strong>FI <strong>S</strong>ystem <strong>P</strong>arition), if you are using one (identified in the step above if <code>/efi</code> or <code>/boot/efi</code> are present). Above that's <code>sdb1</code> for me.</p>
+<div class="language-shell vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">shell</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0" v-pre=""><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> mount</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /dev/sdb1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /mnt/efi</span></span></code></pre>
+</div></li>
+</ol>
+<p>Now your system is mounted.</p>
+<h2 id="log-into-the-installed-system" tabindex="-1">Log into the installed system <a class="header-anchor" href="#log-into-the-installed-system" aria-label="Permalink to &quot;Log into the installed system&quot;">&ZeroWidthSpace;</a></h2>
+<p>Now you should be able to use enter a chroot to log into your installed system using <a href="https://wiki.archlinux.org/title/Chroot#Using_arch-chroot" target="_blank" rel="noreferrer">arch-chroot</a>.</p>
+<div class="vp-code-group vp-adaptive-theme"><div class="tabs"><input type="radio" name="group-NTvs7" id="tab-cipL68m" checked><label data-title="Command" for="tab-cipL68m">Command</label></div><div class="blocks">
+<div class="language-shell vp-adaptive-theme active"><button title="Copy Code" class="copy"></button><span class="lang">shell</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0" v-pre=""><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> arch-chroot</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /mnt</span></span></code></pre>
+</div></div></div>
+<div class="vp-code-group vp-adaptive-theme"><div class="tabs"><input type="radio" name="group-7F-bX" id="tab-nWemiBq" checked><label data-title="Example verification" for="tab-nWemiBq">Example verification</label></div><div class="blocks">
+<div class="language-shell vp-adaptive-theme active"><button title="Copy Code" class="copy"></button><span class="lang">shell</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0" v-pre=""><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[liveuser@eos </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">~</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]$ sudo arch-chroot /mnt</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[root@EndeavorOS /]$ ls /home</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">anirudhm</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"> # Your actual system's user should be present here</span></span></code></pre>
+</div></div></div>
+<h2 id="re-install-kernels" tabindex="-1">Re-install kernels <a class="header-anchor" href="#re-install-kernels" aria-label="Permalink to &quot;Re-install kernels&quot;">&ZeroWidthSpace;</a></h2>
+<p>Now the most common issue is a broken systemd-boot (or grub), or a broken kernel installation. To fix this we now just need to re-install the kernels and reboot our system.</p>
+<ol>
+<li>Make sure packages are up to date<div class="language-shell vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">shell</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0" v-pre=""><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> pacman</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -Syu</span></span></code></pre>
+</div></li>
+<li>Install regular and LTS Kernels (LTS is more stable and can be used on boot in case the regular doesn't work)<div class="language-shell vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">shell</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0" v-pre=""><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> pacman</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -S</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> linux</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> linux-lts</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> linux-lts-headers</span></span></code></pre>
+</div></li>
+<li>Restore kernels and initramfs (and bootloader entries) - EndeavorOS Only<div class="language-shell vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">shell</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0" v-pre=""><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> reinstall-kernels</span></span></code></pre>
+</div></li>
+<li>Reboot your system and unplug your live USB</li>
+</ol>
+<p>And we're done! Hopefully this does the trick to restore your Arch/EndeavorOS install to working condition.</p>
+]]></content>
+        <author>
+            <name>Anirudh Mukundan</name>
+            <uri>https://anirudhmukundan.com/about</uri>
+        </author>
+    </entry>
+</feed>
